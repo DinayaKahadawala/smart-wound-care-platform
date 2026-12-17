@@ -1,0 +1,65 @@
+:root {
+    --color-primary: #185FA5;
+    --color-primary-dark: #124A82;
+    --color-primary-light: #E8F1FC;
+
+    --color-sidebar-bg: #0B1220;
+    --color-sidebar-text: #C3CBDA;
+    --color-sidebar-active: #185FA5;
+    --color-sidebar-hover: rgba(255,255,255,0.06);
+
+    --color-secondary: #475569;
+    --color-success: #16A34A;
+    --color-success-bg: #F0FDF4;
+    --color-danger: #DC2626;
+    --color-danger-bg: #FEF2F2;
+    --color-warning: #B45309;
+    --color-warning-bg: #FFFBEB;
+    --color-info: #0369A1;
+    --color-info-bg: #F0F9FF;
+    --color-purple: #6D28D9;
+    --color-purple-bg: #F5F3FF;
+
+    --color-bg: #F7F9FC;
+    --color-surface: #FFFFFF;
+    --color-border: #E1E5EB;
+    --color-border-light: #EEF1F5;
+    --color-text-primary: #0F1729;
+    --color-text-secondary: #3F4757;
+    --color-text-tertiary: #64748B;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    --font-family: 'Segoe UI', 'Inter', -apple-system, Roboto, sans-serif;
+
+    /* Formal, projector-readable type scale */
+    --font-size-xs: 13px;
+    --font-size-sm: 14px;
+    --font-size-base: 15px;
+    --font-size-md: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+    --font-size-2xl: 30px;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 999px;
+
+    --shadow-xs: 0 1px 2px rgba(15,23,42,0.05);
+    --shadow-sm: 0 1px 3px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.05);
+    --shadow-md: 0 4px 12px rgba(15,23,42,0.09);
+    --shadow-lg: 0 8px 24px rgba(15,23,42,0.13);
+
+    --transition: all 0.15s ease;
+}

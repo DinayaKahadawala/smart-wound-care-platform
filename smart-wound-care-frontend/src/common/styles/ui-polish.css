@@ -1,0 +1,231 @@
+/* ==========================================================================
+   ui-polish.css  —  one consistent look for buttons + a soft page background.
+   Loaded LAST in main.jsx so it only refines base.css / admin.css; no page
+   logic is touched. Remove the import to go back to the old look.
+   ========================================================================== */
+
+:root {
+    /* Soft blue-grey page background (cards, topbar and tables stay white,
+       so content still stands out without the page being flat white). */
+    --color-page-bg: #EDF1F6;
+
+    /* Shared control sizing */
+    --control-height: 36px;
+    --control-height-sm: 32px;
+}
+
+body,
+.main-content {
+    background-color: var(--color-page-bg);
+}
+
+/* ---------- Buttons: one size, radius, weight and focus style ---------- */
+.btn,
+.careflow-btn {
+    min-height: var(--control-height);
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn.btn-sm {
+    min-height: var(--control-height-sm);
+    padding: 0 12px;
+    font-size: var(--font-size-xs);
+}
+
+.btn svg,
+.careflow-btn svg {
+    flex-shrink: 0;
+}
+
+/* Primary */
+.btn-primary,
+.careflow-btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+    box-shadow: var(--shadow-xs);
+}
+.btn-primary:hover:not(:disabled),
+.careflow-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+/* Secondary (white with a border) */
+.btn-secondary,
+.careflow-btn {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+}
+.btn-secondary:hover:not(:disabled),
+.careflow-btn:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+/* .careflow-btn-primary must keep its blue text/background */
+.careflow-btn.careflow-btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #FFFFFF;
+}
+.careflow-btn.careflow-btn-primary:hover:not(:disabled) {
+    background-color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+    color: #FFFFFF;
+}
+
+/* Danger / success / outline-danger */
+.btn-danger {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+    color: #FFFFFF;
+}
+.btn-danger:hover:not(:disabled) { background-color: #B91C1C; border-color: #B91C1C; }
+
+.btn-success {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+    color: #FFFFFF;
+}
+.btn-success:hover:not(:disabled) { background-color: #0E8A3B; border-color: #0E8A3B; }
+
+.btn-outline-danger {
+    background-color: var(--color-surface);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+}
+.btn-outline-danger:hover:not(:disabled) { background-color: var(--color-danger-bg); }
+
+/* Keyboard focus + disabled, same on every button */
+.btn:focus-visible,
+.careflow-btn:focus-visible,
+.filter-pill:focus-visible,
+.tab-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+.btn:disabled,
+.careflow-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Square icon / arrow button: <button className="btn btn-secondary btn-icon">→</button> */
+.btn.btn-icon {
+    width: var(--control-height);
+    min-width: var(--control-height);
+    padding: 0;
+}
+.btn.btn-sm.btn-icon {
+    width: var(--control-height-sm);
+    min-width: var(--control-height-sm);
+}
+
+/* ---------- Inputs line up with the buttons next to them ---------- */
+input.form-control,
+select.form-select {
+    min-height: var(--control-height);
+    border-radius: var(--radius-md);
+}
+
+/* ---------- Filter pills + tabs ---------- */
+.filter-pill {
+    min-height: var(--control-height-sm);
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--font-size-xs);
+}
+
+
+/* ---------- Top bar (all staff roles) + patient portal header ---------- */
+/* Rich royal-blue bar: left-to-right gradient + a soft light "glow" in the
+   top-right corner, white text. Sits next to the darker navy sidebar. */
+.topbar,
+.portal-header {
+    background-color: #1565C0;
+    background-image:
+            radial-gradient(circle at 88% -60%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 55%),
+            linear-gradient(90deg, #0B4C9C 0%, #1565C0 55%, #2380E0 100%);
+    border-bottom: none;
+    box-shadow: 0 4px 14px rgba(11, 76, 156, 0.28);
+    color: #FFFFFF;
+}
+
+.topbar-title,
+.topbar h2 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.portal-header-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- Sidebar: flat deep navy (#0F172A), solid states like a hand-built admin UI ---------- */
+:root {
+    --color-sidebar-bg: #0F172A;
+    --color-sidebar-text: #CBD5E1;
+    --color-sidebar-hover: #1E293B;
+    --color-sidebar-active: #1E293B;
+}
+
+.sidebar {
+    background-color: #0F172A;
+    background-image: none;
+    border-right: 1px solid #1E293B;
+    box-shadow: none;
+}
+
+.sidebar-logo {
+    letter-spacing: 0;
+    text-shadow: none;
+}
+
+/* Hover: plain solid tint, no movement */
+.sidebar-item:hover {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    transform: none;
+}
+
+/* Active: solid slightly-lighter row, white text, thin blue bar + blue icon */
+.sidebar-item.active {
+    background-color: #1E293B;
+    background-image: none;
+    color: #FFFFFF;
+    border-left-color: #3B82F6;
+    box-shadow: none;
+    font-weight: var(--font-weight-semibold);
+}
+
+.sidebar-item.active .sidebar-item-icon {
+    color: #60A5FA;
+}
+
+.sidebar-footer {
+    border-top-color: #1E293B;
+}
